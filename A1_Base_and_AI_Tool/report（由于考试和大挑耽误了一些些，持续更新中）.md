@@ -157,3 +157,130 @@
     > 这是注释的部分。   
     > 可以有多行内容。   
     > '   
+6. Shell 基本运算符  
+    1. 算术运算符 用**expr**完成表达式求值操作  
+        > - +-*/%= == != 等等  
+        *eg*:\``expr $a (+,-,\*,/,%) $b`\`; \``a=$b`\`;\``[ $a ==(!=) $b ]`\`(条件表达式要放在方括号之间，并且要有空格：[$a==$b] 是错误的，必须写成 [ $a == $b ])(注意运算部分要用反引号**`**)  
+    2. 关系运算符(只支持数字，不支持字符串)  
+        - -eq:检测两个数是否相等，相等返回 true `[ $a -eq $b ]`  
+        - -ne:检测两个数是否不相等，不相等返回 true `[ $a -ne $b ]`  
+        - -gt:检测左边的数是否大于右边的，如果是，则返回 true `[ $a -gt $b ]`  
+        - -lt:检测左边的数是否小于右边的，如果是，则返回 true `[ $a -lt $b ]`  
+        - -ge:检测左边的数是否大于等于右边的，如果是，则返回 true `[ $a -ge $b ]`  
+        - -le:检测左边的数是否小于等于右边的，如果是，则返回 true `[ $a -le $b ]`  
+    3. 逻辑运算符  
+        - &&/-a:逻辑的 AND `[[ $a -lt 100 && $b -gt 100 ]]`/`[ $a -lt 20 -a $b -gt 100 ]`  
+        - ||/-o:逻辑的 OR `[[ $a -lt 100 || $b -gt 100 ]]`/`[ $a -lt 20 -o $b -gt 100 ]`   
+        - !:非运算 `[ ! false ]`  
+    4. 字符串运算符  
+        - =:检测两个字符串是否相等，相等返回 true `[ $a = $b ]`  
+        - !=:检测两个字符串是否不相等，不相等返回 true `[ $a != $b ]`  
+        - -z:检测字符串长度是否为0，为0返回 true `[ -z $a ]`  
+        - -n:检测字符串长度是否不为 0，不为 0 返回 true `[ -n "$a" ]`  
+        - $:检测字符串是否不为空，不为空返回 true `[ $a ]`  
+    5. 自增和自减操作符(++,--)  
+        - let命令 `let num++`/`let num--`  
+        - (( )) `((num++))`/`((num--))` (此外,(())可以进行算术比较, *eg:(( a > b ))*)    
+7. echo命令: echo [选项] [字符串]  
+    - 选项：-n 选项：不换行输出；-e 选项：启用转义字符解释(即引号里面可以正常使用转义字符)    
+    - 变量输出：使用 $变量名，用双引号包裹  
+8. printf命令  
+    - 基本语法：printf "format" args `printf "%s" "hello"`(如果没有 arguments，那么 %s 用NULL代替，%d 用 0 代替)    
+    - 格式说明符：%d,%f,%x(十六进制),%s,%.2f,%c,%%(百分号)  
+    - 字段宽度：%10s(10字符宽,右对齐) %-10s(10字符宽，左对齐)(任何字符都会被显示在 10 个字符宽的字符内，如果不足则自动以空格填充，超过也会将内容全部显示出来)  
+9. Shell流程控制  
+    1. if：写成一行：`if [ $(ps -ef | grep -c "ssh") -gt 1 ]; then echo "true"; fi`    
+    ```
+    if condition
+    then
+        command1 
+        command2
+        ...
+        commandN 
+    fi   
+    ```   
+    2. if else  
+    ```   
+    if condition
+    then
+        command1 
+        command2
+        ...
+        commandN
+    else
+        command
+    fi  
+    ```   
+    3. if elif else  
+    ```  
+    if condition1
+    then
+        command1
+    elif condition2 
+    then 
+        command2
+    else
+        commandN
+    fi   
+    ```  
+    4. for循环：写成一行:`for var in item1 item2 ... itemN; do command1; command2… done;`  
+    ```  
+    for var in item1 item2 ... itemN
+    do
+        command1
+        command2
+        ...
+        commandN
+    done  
+    ```  
+    5. while循环  
+    ```  
+    while condition #不加condition时是无限循环  
+    do
+        command
+    done  
+    ```   
+    6. until 循环(until 循环执行一系列命令直至条件为 true 时停止)  
+    ```  
+    until condition
+    do
+        command
+    done  
+    ```  
+    7. case ... esac(与switch ... case 语句类似)  
+    ```  
+    case 值 in
+    模式1)
+        command1
+        command2
+        ...
+        commandN
+        ;; #表示 break
+    模式2)
+        command1
+        command2
+        ...
+        commandN
+        ;;
+    esac  
+    ```   
+    8. break和continue(用法和其他语言一致)  
+10. Shell函数  
+    - 定义方法 ([]指可选)   
+    ```  
+    [ function ] funname [()] #可以为function funname() 也可以为funname()  
+    {
+        action;
+        [return int;]
+    }  
+    ```   
+    - 函数参数：通过 $n 的形式来获取参数的值(eg:$1表示第一个参数，$2表示第二个参数...)  
+11. Shell输入输出重定向  
+    1. 输出重定向  
+    `command1 > file1 #执行command1然后将输出的内容存入file1(所有内容都会被替代)`  
+    如果要将新内容添加在文件末尾，使用>>操作符  
+    2. 输入重定向  
+    `command1 < file1 #本来需要从键盘获取输入的命令会转移到文件读取内容`  
+    3. dev/null文件：如果希望执行某个命令，但又不希望在屏幕上显示输出结果，那么可以将输出重定向到 /dev/null  
+    `$ command > /dev/null`  
+    
