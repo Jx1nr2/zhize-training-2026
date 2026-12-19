@@ -282,5 +282,24 @@
     2. 输入重定向  
     `command1 < file1 #本来需要从键盘获取输入的命令会转移到文件读取内容`  
     3. dev/null文件：如果希望执行某个命令，但又不希望在屏幕上显示输出结果，那么可以将输出重定向到 /dev/null  
-    `$ command > /dev/null`  
-    
+    `$ command > /dev/null`   
+
+### 用uv创建Python虚拟环境  
+1. 创建并进入项目文件夹  
+```  
+mkdir -p ~/python-study  
+cd ~/python-study  
+```   
+2. 创建Python虚拟环境  
+`uv venv --python 3.12`  
+3. 激活环境   
+`source .venv/bin/activate`  
+4. 安装需要的软件包并运行代码  
+`uv pip install opencv-python`  
+使用完后退出：`deactivate`  
+5. 以后打开新终端，只需要进入项目并重新激活，不需要重复创建  
+```
+cd ~/python-study
+source .venv/bin/activate  
+```  
+
